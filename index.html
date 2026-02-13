@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARIOMTY ❤️</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background:#111;
+    color:white;
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+    transition:background 0.6s ease;
+}
+
+.page{
+    display:none;
+    width:100%;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    padding:20px 15px;
+    box-sizing:border-box;
+}
+
+.page > *{
+    max-width:420px;
+    width:100%;
+    margin:auto;
+}
+
+input,button{
+    padding:10px;
+    font-size:18px;
+    margin:10px 0;
+    width:100%;
+    max-width:300px;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+#nextBtn, .option-btn{
+    background:#ff2d55;
+    color:white;
+    padding:15px;
+    font-size:20px;
+    animation:pulse 2s infinite;
+}
+
+#nextBtn:disabled{
+    opacity:0.5;
+    animation:none;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+
+/* الرسائل */
+.message-page{
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+}
+
+.message-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 40px rgba(0,0,0,.2);
+    transition:all .5s ease;
+}
+
+.message-text{
+    color:#ff2d55;
+    font-size:16px;
+    line-height:1.9;
+    text-align:right;
+    direction:rtl;
+    white-space:pre-line;
+}
+
+.heart{
+    font-size:26px;
+    margin-top:10px;
+    animation:beat 1.5s infinite alternate;
+}
+
+@keyframes beat{
+    from{transform:scale(1)}
+    to{transform:scale(1.3)}
+}
+
+/* القلوب المتساقطة */
+.falling-heart{
+    position:fixed;
+    top:-30px;
+    font-size:20px;
+    color:#ff6f91;
+    animation: fall linear forwards;
+    pointer-events:none;
+    z-index:9999;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+/* الوعد */
+.promise-box{
+    background:#fff;
+    border:2px solid #ff2d55;
+    border-radius:15px;
+    padding:15px;
+    margin:12px 0;
+    cursor:pointer;
+    transition:.4s;
+    color:#ff2d55;
+    font-weight:bold;
+}
+
+.promise-box:hover{
+    transform:scale(1.05);
+    background:#ffe6eb;
+}
+
+.hidden-text{
+    font-size:16px;
+}
+
+/* الموسيقى */
+.music-container{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.song{
+    width:150px;
+    cursor:pointer;
+}
+
+.song img{
+    width:100%;
+    border-radius:15px;
+}
+
+.song.active img{
+    border:3px solid #ff2d55;
+}
+
+.counter-box{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.counter-box div{
+    background:#222;
+    border:2px solid #ff2d55;
+    border-radius:10px;
+    padding:10px;
+    min-width:65px;
+}
+
+.counter-box div span{
+    font-size:22px;
+    display:block;
+    color:#ff6f91;
+}
+
+.counter-box div p{
+    margin:5px 0 0;
+    font-size:12px;
+    color:#ff2d55;
+}
+
+.counter-text{
+    margin-top:15px;
+    font-size:14px;
+}
+
+/* صفحة الكروت */
+.cards-page{
+    background:#0a0a0a;
+    flex-direction:column;
+    gap:30px;
+}
+
+.top-cards{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    width:100%;
+    max-width:350px;
+}
+
+.top-card{
+    background:#1a1a1a;
+    border:1px solid #333;
+    border-radius:15px;
+    padding:18px 20px;
+    text-align:right;
+    color:#fff;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    opacity:0;
+    transform:translateY(20px);
+    animation:fadeInUp 0.6s forwards;
+}
+
+.top-card:nth-child(1){animation-delay:0.1s}
+.top-card:nth-child(2){animation-delay:0.3s}
+.top-card:nth-child(3){animation-delay:0.5s}
+
+@keyframes fadeInUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.flip-cards-container{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    perspective:1000px;
+}
+
+.flip-card{
+    width:100px;
+    height:100px;
+    position:relative;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform 0.6s;
+}
+
+.flip-card.flipped{
+    transform:rotateY(180deg);
+}
+
+.flip-card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.flip-card-front{
+    background:#1a1a1a;
+    border:2px solid #333;
+}
+
+.flip-card-back{
+    background:linear-gradient(135deg,#ff6b6b,#ff8e8e);
+    transform:rotateY(180deg);
+    flex-direction:column;
+    padding:10px;
+    font-size:11px;
+    color:white;
+    text-align:center;
+    line-height:1.4;
+}
+
+.flip-card-back .emoji{
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.next-btn-container{
+    margin-top:20px;
+    opacity:0;
+    transition:opacity 0.5s;
+}
+
+.next-btn-container.show{
+    opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحات الموقع -->
+<div id="password" class="page">
+    <div>
+        <h2>🔒 ادخل الباسورد</h2>
+        <input type="password" id="pass">
+        <button onclick="checkPass()">دخول</button>
+    </div>
+</div>
+
+<div id="love" class="page">
+    <div>
+        <h2>❤️ بحبك ❤️</h2>
+        <button onclick="goTo('loveQuestion')">التالي</button>
+    </div>
+</div>
+
+<div id="loveQuestion" class="page message-page">
+    <div class="message-card">
+        <div class="message-text">
+            عارفه ايه أكتر حاجة بحبها فيكي؟ 💖
+        </div>
+        <button class="option-btn" onclick="showLoveMessage()">شكلك</button>
+        <button class="option-btn" onclick="showLoveMessage()">شخصيتك</button>
+    </div>
+</div>
+
+<!-- صفحة ازاي بشوفك -->
+<div id="seeYou" class="page message-page">
+    <div class="message-card" style="flex-direction:column; gap:20px;">
+        <h2 style="color:#ff2d55;">ازاي بشوفك</h2>
+        
+        <div id="seeBtn" class="promise-box" style="background:#ff2d55; color:white; max-width:150px; margin:auto;">
+            ازاي؟!
+        </div>
+        
+        <div id="seeMessage" class="message-text" style="display:none; margin-top:20px; text-align:right; white-space:pre-line; color:#ff2d55;">
+بشوفك ملاك ي مريم
+بشوفك غير كل حاجه
+بشوفك انك الورده الوحيده في البستان كله
+بشوفك دايما غير
+بشوفك انك الملجأ بتاعي من الهم
+بشوفك مراتي و اختي و بنتي و صاحبتي و كل حياتي 
+بشوفك انك الحاجه الحلوه او الجايزه اللي مستياني في اخر الطريق و بتعب و بحاول عشان اوصلها
+بشوفك اجمل حاجه حصلت في الحياه
+        </div>
+
+        <div class="next-btn-container" id="seeNextBtn" style="margin-top:20px; display:none;">
+            <button class="option-btn" onclick="goTo('promise')">التالي</button>
+        </div>
+    </div>
+</div>
+<!-- صفحة الوعد -->
+<div id="promise" class="page message-page">
+    <div class="message-card">
+        <h2 style="color:#ff2d55;">وعد مني ليكي ❤️</h2>
+
+        <div class="promise-box" onclick="reveal(this,0)">
+            <span class="hidden-text">اضغطي هنا 💌</span>
+        </div>
+
+        <div class="promise-box" onclick="reveal(this,1)">
+            <span class="hidden-text">اضغطي هنا 💌</span>
+        </div>
+
+        <div class="promise-box" onclick="reveal(this,2)">
+            <span class="hidden-text">اضغطي هنا 💌</span>
+        </div>
+
+        <button id="promiseNext" class="option-btn" onclick="goTo('music')" style="display:none;">
+            كمّلي بقى 🎵
+        </button>
+    </div>
+</div>
+
+<!-- صفحة الموسيقى -->
+<div id="music" class="page">
+    <div>
+        <h2>🎵 اختار أغنية</h2>
+
+        <div class="music-container">
+            <div class="song" onclick="playSong(this,'song1.mp3')">
+                <img src="img1.jpg">
+                <p>الأغنية الأولى</p>
+            </div>
+            <div class="song" onclick="playSong(this,'song2.mp3')">
+                <img src="img2.jpg">
+                <p>الأغنية الثانية</p>
+            </div>
+            <div class="song" onclick="playSong(this,'song3.mp3')">
+                <img src="img3.jpg">
+                <p>الأغنية الثالثة</p>
+            </div>
+        </div>
+
+        <audio id="player" controls style="width:100%"></audio>
+
+        <div class="counter-box">
+            <div><span id="days">0</span><p>يوم</p></div>
+            <div><span id="hours">0</span><p>ساعة</p></div>
+            <div><span id="minutes">0</span><p>دقيقة</p></div>
+            <div><span id="seconds">0</span><p>ثانية</p></div>
+        </div>
+
+        <div class="counter-text">سوا من يوم 18/10/2025 لحد دلوقتي ❤️</div>
+
+        <button id="nextBtn" onclick="goTo('cards')" disabled>التالي</button>
+    </div>
+</div>
+
+<!-- صفحة الكروت -->
+<div id="cards" class="page cards-page">
+    <div class="top-cards">
+        <div class="top-card">
+            <span class="icon">🤝</span>
+            <span class="text">هفضل سندك في كل وقت</span>
+        </div>
+        <div class="top-card">
+            <span class="icon">🛡️</span>
+            <span class="text">هكون دايماً أمانك وضحكتك</span>
+        </div>
+        <div class="top-card">
+            <span class="icon">♾️</span>
+            <span class="text">حبنا ملوش نهاية.. وعد</span>
+        </div>
+    </div>
+
+    <div class="flip-cards-container">
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">⭐</div>
+                <div class="flip-card-back">
+                    <span class="emoji">❤️</span>
+                    <span>إنتي أجمل نعمة في حياتي</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">👑</div>
+                <div class="flip-card-back">
+                    <span class="emoji">💍</span>
+                    <span>ملكة قلبي للأبد</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">✉️</div>
+                <div class="flip-card-back">
+                    <span class="emoji">✨</span>
+                    <span>وجودك بيخلي الدنيا منورة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="next-btn-container" id="cardsNextBtn">
+        <button class="option-btn" onclick="goTo('next')">التالي</button>
+    </div>
+</div>
+
+<!-- الصفحة النهائية -->
+<div id="next" class="page message-page">
+    <div class="message-card">
+        <div id="typedText" class="message-text"></div>
+        <div class="heart">❤</div>
+    </div>
+</div>
+
+<!-- السكربتات -->
+<script>
+let correctPass="882010";
+let heartsStarted=false;
+let counterStarted=false;
+let i=0;
+let flippedCards=0;
+
+const promises=[
+    "هفضل معاكي و عمري ما اسيبك 🤝",
+    "م هخليكي تندمي أبداً 🌸",
+    "م هتبقي لغيري 💍"
+];
+
+const message=`مريومتي 
+انا عامل الويب دا
+عشان اقولك اني بحبك
+و كل سنه و انتي طيبه ي قلبي
+و ان شاء الله كل سنه معايا
+لحد ما نخلف و نحكي و لي ريتاج بنتنا
+و تكوني حلالي و في بيتي
+و وقتها هحس فعلا ب الامان و الراحه و اني م عايز حاجه تاني من الدنيا
+و لحد اللحظه دي انا هعمل كل اللي هقدر عليه
+و هفضل احاول و اعمل كل حاجه عشان اوصل لي اللحظه دي
+عشان انتي هدفي الوحيد
+و الحاجه الوحيده اللي عايزها من الدنيا
+و م عايز غيرك ي مريومتي
+و عايز تبقي متأكده اني هفضل احبك مهما يحصل
+و حتي لو م ليا انا غصب عني هحبك
+و يا اما هحبك انتي يا اما م هحب خالص
+انتي بس والله ي مريومتي
+حتي لو حواليا مين
+م هيشغلني غيرك
+انتي و عيونك اللي بتسحر
+اللي بتوديني كل مره لي عالم تاني
+انتي و بس
+انتي و ضحكتك اللي زي الخيال
+الضحكه اللي مهما اكون شايل و زعلان بنسي كل همومي
+الضحكه اللي بتوقعني كل مره
+انتي و كل حاجه فيكي
+انا عامل الويب دا
+عشان اقولك اني بحبك
+و كل سنه و انتي طيبه ي قلبي
+انتي مثاليه ي مريومتي ❤
+و مش بس كده
+انتي أحلى حاجه حصلتلي في حياتي
+و وجودك جنبي مخليني دايمًا مطمن
+معاكي بحس إن الدنيا أهون
+و أي حاجه وحشه بتعدي
+عشان انتي موجوده
+وعد مني ليكي
+أفضل جمبك دايمًا
+و أفرح لفرحك
+و أزعل لزعلك
+بحبك زي ما انتي
+و عمري ما هحتاج سبب
+عشان بحبك
+مريومتي
+انتي نعمة
+و انا حاببها من قلبي ❤
+انتي مش بس حبيبتي  
+انتي الأمان، والضحكة، والحاجة الحلوة اللي بتيجي من غير سبب  
+كل يوم يعدي وانا معاكي  
+بتأكد اني اختارت صح  
+وان وجودك في حياتي نعمة كبيرة  
+مهما الدنيا لفت  
+ومهما الوقت جري  
+انتي دايمًا أول اختيار  
+وأجمل حكاية  
+كل سنة وانتي طيبة يا قلبي  
+وكل سنة وانتي معايا💋 ❤️`;
+function show(id){
+    document.querySelectorAll('.page').forEach(p=>p.style.display="none");
+    document.getElementById(id).style.display="flex";
+
+    if(id==="next"){
+        i=0;
+        typedText.innerHTML="";
+        typeWriter();
+    }
+
+    if(id==="music" && !counterStarted){
+        counterStarted=true;
+        updateCounter();
+        setInterval(updateCounter,1000);
+    }
+
+    if(id==="cards"){
+        flippedCards=0;
+        document.querySelectorAll('.flip-card').forEach(card=>{
+            card.classList.remove('flipped');
+        });
+        document.getElementById('cardsNextBtn').classList.remove('show');
+    }
+}
+
+function checkPass(){
+    if(pass.value===correctPass){
+        show("love");
+        startHearts();
+    }else{
+        alert("الباسورد غلط");
+    }
+}
+
+function goTo(id){
+    show(id);
+}
+
+function showLoveMessage(){
+    const card=document.querySelector("#loveQuestion .message-card");
+    card.style.opacity="0";
+    card.style.transform="scale(0.9)";
+
+    setTimeout(()=>{
+        card.innerHTML=`<div class="message-text">
+أصلًا أنا بحب كل حاجة فيكي ❤️
+شكلك، شخصيتك، ضحكتك، كل تفاصيلك الصغيرة بتخلي قلبي يدق أسرع 😍
+مفيش حاجة واحدة بس، كل حاجة فيكي جميلة بالنسبة لي 💕
+</div>
+<button class="option-btn" onclick="goTo('seeYou')">التالي</button>`;
+        card.style.opacity="1";
+        card.style.transform="scale(1)";
+    },300);
+}
+
+function reveal(box,index){
+    if(box.classList.contains("opened")) return;
+
+    box.classList.add("opened");
+    box.querySelector(".hidden-text").innerText=promises[index];
+
+    if(document.querySelectorAll('.promise-box.opened').length===3){
+        document.getElementById("promiseNext").style.display="block";
+    }
+}
+
+function playSong(el,src){
+    document.querySelectorAll(".song").forEach(s=>s.classList.remove("active"));
+    el.classList.add("active");
+
+    player.src=src;
+    player.play();
+    nextBtn.disabled=false;
+
+    const img = el.querySelector("img");
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    ctx.drawImage(img,0,0);
+    const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+
+    let r=0,g=0,b=0,count=0;
+    for(let i=0;i<data.length;i+=20){
+        r+=data[i]; g+=data[i+1]; b+=data[i+2]; count++;
+    }
+
+    r=Math.floor(r/count); g=Math.floor(g/count); b=Math.floor(b/count);
+    document.body.style.background=`rgb(${r},${g},${b})`;
+}
+
+function updateCounter(){
+    let start=new Date(2025,9,18);
+    let now=new Date();
+    let diff=now-start;
+    days.innerText=Math.floor(diff/86400000);
+    hours.innerText=Math.floor(diff%86400000/3600000);
+    minutes.innerText=Math.floor(diff%3600000/60000);
+    seconds.innerText=Math.floor(diff%60000/1000);
+}
+
+function startHearts(){
+    if(heartsStarted) return;
+    heartsStarted=true;
+
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="falling-heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*10+15)+"px";
+        heart.style.animationDuration=(Math.random()*3+4)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),7000);
+    },400);
+}
+
+function flipCard(card){
+    if(!card.classList.contains('flipped')){
+        card.classList.add('flipped');
+        flippedCards++;
+        if(flippedCards>=3){
+            setTimeout(()=>{
+                document.getElementById('cardsNextBtn').classList.add('show');
+            },600);
+        }
+    }
+}
+
+function typeWriter(){
+    if(i<message.length){
+        typedText.innerHTML+=message.charAt(i++);
+        setTimeout(typeWriter,35);
+    }
+}
+
+// صفحة "ازاي بشوفك"
+const seeBtn = document.getElementById('seeBtn');
+const seeMessage = document.getElementById('seeMessage');
+const seeNextBtn = document.getElementById('seeNextBtn');
+
+seeBtn.addEventListener('click', () => {
+    seeMessage.style.display = 'block';
+    seeNextBtn.style.display = 'block';
+    seeBtn.style.display = 'none';
+});
+
+show("password");
+</script>
+
+</body>
+</html>
